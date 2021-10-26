@@ -2,7 +2,7 @@ version: '3.3'
 
 services:
   red5:
-    image: mondain/red5
+    image: vimagick/red5
     ports:
       - "1935:1935"
       - "5080:5080"

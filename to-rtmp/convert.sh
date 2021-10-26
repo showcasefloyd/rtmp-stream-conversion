@@ -5,7 +5,7 @@
 # VIDOUTPUT="rtmp://localhost:1935/live"
 # ffmpeg -an -rtsp_transport tcp -i "$VIDSOURCE" $VIDEO_OPTS "$VIDOUTPUT"
 
-#ffmpeg -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -video_size 800x600 -b:v 512k -f flv rtmp://localhost:1935/live/livestream1
+ffmpeg -rtsp_transport tcp -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -video_size 800x600 -b:v 512k -f flv rtmp://localhost:1935/live/livestream1
 
 # ffmpeg -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -r 25 -s 640x480 -f flv -an rtmp://localhost:1935/live/livestream1
 
@@ -13,4 +13,4 @@
 
 # ffmpeg -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -f flv rtmp://localhost:1935/live/livestream1
 
-ffmpeg -f lavfi -i anullsrc -rtsp_transport tcp -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -tune zerolatency -vcodec libx264 -g 60 -keyint_min 60 -r 30 -pix_fmt + -b:v 4000k -acodec copy -ar 44100 -b:a 128k -strict experimental -f flv rtmp://localhost:1935/live/livestream1
+# ffmpeg -f lavfi -i anullsrc -rtsp_transport tcp -i rtsp://snapstream:emersoncollege@soccamera1.emerson.edu/MediaInput/h264/stream_4 -tune zerolatency -vcodec libx264 -g 60 -keyint_min 60 -r 30 -pix_fmt + -b:v 4000k -acodec copy -ar 44100 -b:a 128k -strict experimental -f flv rtmp://localhost:1935/live/livestream1
