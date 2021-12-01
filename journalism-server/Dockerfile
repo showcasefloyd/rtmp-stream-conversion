@@ -7,6 +7,5 @@ WORKDIR /camera
 
 ADD ./scripts .
 
-RUN chmod 775 *.sh  && sh ./rtsp-to-rtmp.sh
-
+RUN chmod 775 *.sh 
 
