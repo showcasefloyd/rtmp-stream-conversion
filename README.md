@@ -12,3 +12,9 @@ Based on the https://github.com/DavidBindloss/nginx-rtmp-ffmpeg project files ca
 ## Red5
 
 This repo has an example of using Red5 Streaming Server for local testing. Files reside in the red5-server folder
+
+# Notes
+
+`docker build -t journalism:VERSION_NUMBER`
+
+`docker run -d -p 1935:1935 -p 8080:8080 --name nginx-rtmp journalism:v9`
