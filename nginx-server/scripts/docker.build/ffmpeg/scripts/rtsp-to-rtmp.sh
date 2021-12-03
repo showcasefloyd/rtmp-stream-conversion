@@ -4,7 +4,7 @@ VID_SOURCE="rtsp://snapstream:emersoncollege@statehouse.emerson.edu/MediaInput/h
 VIDEO_OPTS="-vcodec libx264 -video_size 1280x720 -b:v 2048k"
 AUDIO_OPTS="-c:a copy"
 # VID_OUTPUT="rtmp://server325.cloud.snapstream.com/snapstream/statehousecamera?key=cWf1VvKE8AjMgDuZnmIPDi7wyYLcrfv9"
-VID_OUTPUT="rtmp://localhost:1935/live/livestream1"
+VID_OUTPUT="rtmp://nginx:1935/live/livestream1"
 
 echo "Starting Emerson College State House Camera Stream";
 
