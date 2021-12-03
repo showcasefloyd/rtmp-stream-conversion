@@ -7,5 +7,5 @@ WORKDIR /camera
 
 ADD ./scripts .
 
-RUN chmod 775 *.sh 
+RUN chmod 775 *.sh
 
