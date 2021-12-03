@@ -1,5 +1,7 @@
 #!/bin/bash
 
+sleep 1
+
 VID_SOURCE="rtsp://snapstream:emersoncollege@statehouse.emerson.edu/MediaInput/h264/stream_2"
 VIDEO_OPTS="-vcodec libx264 -video_size 1280x720 -b:v 2048k"
 AUDIO_OPTS="-c:a copy"
