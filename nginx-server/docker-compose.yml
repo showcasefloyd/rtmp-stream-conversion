@@ -3,7 +3,7 @@ version: '3.3'
 services:
   camera:
     build: ./docker.build/ffmpeg/.
-    command: ["./wait-for-it.sh", "nginx:8080", "--timeout=5", "--strict", "--", "bash", "./rtsp-to-rtmp.sh"]
+    command: ["./wait-for-it.sh", "nginx:8080", "--timeout=5", "--", "bash", "./rtsp-to-rtmp.sh"]
     depends_on: 
       - nginx  
     links: 
@@ -15,5 +15,6 @@ services:
     ports:
       - "1935:1935"
       - "8080:8080"
+    restart: on-failure    
    
   
