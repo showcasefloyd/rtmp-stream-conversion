@@ -2,7 +2,7 @@
 
 sleep 1
 
-VID_SOURCE="rtsp://snapstream:emersoncollege@statehouse.emerson.edu/MediaInput/h264/stream_2"
+# VID_SOURCE="rtsp://philisaacs:Showcasefloyd@statehouse.emerson.edu/MediaInput/h264/stream_2"
 VIDEO_OPTS="-c:v libx264 -b:v 2048k"
 AUDIO_OPTS="-c:a copy"
 # VID_OUTPUT="rtmp://server325.cloud.snapstream.com/snapstream/statehousecamera?key=cWf1VvKE8AjMgDuZnmIPDi7wyYLcrfv9"
