@@ -10,7 +10,11 @@
 </head>
 <body>
 
-<video
+  <video-js id='vid1' width='600' height='300' class="vjs-default-skin" controls>
+  </video-js>
+
+
+<!-- <video
   id="my-video"
   class="video-js"
   controls
@@ -28,9 +32,19 @@
       >supports HTML5 video</a
     >
   </p>
-</video>
+</video> -->
 
 <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+<script>
+  var options = {"controls": true, "autoplay": true, "preload": "auto"};
+  var player = videojs('vid1',options);
+  player.src({
+    src: 'http://streammachine.emerson.edu:8080/hls/livestream1.m3u8',
+    type: 'application/x-mpegURL'
+  });
+  // player.play();
+  </script>
+
 
 </body>
 </html>
