@@ -1,5 +1,5 @@
 [Unit]
-Description=service with docker compose
+Description=Service to turn on and off Emerson Streaming Camera
 Requires=docker.service
 After=docker.service
 
@@ -8,7 +8,7 @@ Type=simple
 Restart=on-failure
 
 RemainAfterExit=true
-WorkingDirectory=/home/bwayne/Documents/demo-service/
+WorkingDirectory=/usr/local/streaming-camera/
 
 ExecStart=/usr/local/bin/docker-compose up -d --remove-orphans
 ExecStop=/usr/local/bin/docker-compose down
