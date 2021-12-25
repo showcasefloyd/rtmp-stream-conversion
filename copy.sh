@@ -1,8 +1,12 @@
 #!/bin/bash
 
-echo "Copy files .."
+PASS="xxxxxx";
+USER="igicom_pisaacs@emerson.edu";
+URL="streammachine.emerson.edu"
 
-sshpass -p "xxxxxxxx" scp -r -v ./nginx-server/* igicom_pisaacs@emerson.edu@streammachine.emerson.edu:/usr/local/streaming-camera 
+echo "User: $USER -- Copying files to $URL"
+
+sshpass -p "$PASS" scp -r -v ./nginx-server/ $USER@:$URL/usr/local/streaming-camera 
 
 echo "Done"
 
