@@ -1,13 +1,10 @@
 # rtmp-stream-conversion
 
-For life, liberty and streaming cameras
-
-This project uses Docker and Docker Compose to set up a couple of cotainers to handel the streaming and conversion of an RTSP Live Camera Stream
+This project uses Docker and Docker Compose to set up a couple of containers to handle the streaming and conversion of an RTSP Live Camera Video into something that can be consumed by other services.
 
 ## NGINX RTMP Streaming
 
-Based on the https://github.com/DavidBindloss/nginx-rtmp-ffmpeg project files can be found in the /nginx-server folder
-
+Based on the <https://github.com/DavidBindloss/nginx-rtmp-ffmpeg> project files can be found in the /nginx-server folder
 
 ## Streaming Camera Systemd Service for Red Hat Linux
 
@@ -17,36 +14,34 @@ sudo chmod 755 streaming-camera.service
 
 To control the service you can use the following commands
 
-__START__
+Start Command
 
     sudo systemctl start streaming-camera.service
 
-__STOP__
+Stop Command
 
     sudo systemctl stop streaming-camera.service
 
-__RESTART__
+Restart Command
 
     sudo systemctl start streaming-camera.service
 
-__ENABLE TO RUN AT BOOT__
+Enable to run at bootup
 
     sudo systemctl enable streaming-camera.service
 
-__DISABLE TO RUN AT BOOT__
+Disable to run at bootup
 
     sudo systemctl disable streaming-camera.service
 
+## Crontab
 
-## Crontab 
+Currently the FFMpeg script can sometimes stop working after 48 to 72 hours. No solution has been found to the issue curretly.
+To guard against this I have installed a crontab to restart the docker container for the ffpmeg script every day at 2am as a percaution
 
-Currently the HLS stream can stop working after 48 to 72 hours. No solution has been found to the issue curretly
-To guard against this I have installed a crontab to restart the docker container for the ffpmeg script every 2 days at 1am 
+    * 2 * * * cd /usr/local/streaming-camera && /usr/local/bin/docker-compose restart camera >/dev/null 2>&1
 
-    * 1 */2 * * cd /usr/local/streaming-camera && /usr/local/bin/docker-compose restart camera >/dev/null 2>&1
-
-
-## RedHar and SELinux
+## Red Hat and SELinux
 
 For some reason the systemd service would not work with out a change in the label to the docker-compose script. This oneline fixed the problem
 
