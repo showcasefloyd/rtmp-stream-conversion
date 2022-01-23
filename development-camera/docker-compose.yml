@@ -3,6 +3,9 @@ version: '3.3'
 services:
   camera:
     build: ./docker.build/ffmpeg/.
+    working_dir: "/camera"
+    volumes:
+      - ./docker.build/ffmpeg/scripts:/camera/:rw
     command: ["./wait-for-it.sh", "nginx:8080", "--timeout=5", "--", "bash", "./rtsp-to-rtmp.sh"]
     depends_on: 
       - nginx  
@@ -15,9 +18,9 @@ services:
     volumes:
       - ./docker.build/nginx/www/:/usr/local/nginx/www/:rw
     ports:
-      - "1936:1935"
-      - "8081:8080"
-      - "81:80"
+      - "1995:1935"
+      - "8090:8080"
+      - "90:80"
     restart: always  
    
   

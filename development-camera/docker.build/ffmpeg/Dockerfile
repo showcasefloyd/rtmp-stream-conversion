@@ -3,9 +3,9 @@ FROM alpine:latest
 RUN apk add --no-cache ffmpeg \
     bash
 
-WORKDIR /camera
+# WORKDIR /camera
 
-ADD ./scripts .
+# VOLUME ./scripts:/camera:rw
 
-RUN chmod 775 *.sh
+# RUN cd /camera && chmod 775 *.sh
 
