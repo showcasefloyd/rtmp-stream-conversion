@@ -26,7 +26,7 @@ sshpass -p "$COPY_PASS" scp -r -v ./development-camera/* $COPY_USER@$URL:/usr/lo
 #scp -r -v ./development-camera/ $COPY_USER@:$URL/usr/local/development-camera 
 else
 echo "Uploading the streaming-camera folder"
-sshpass -p "$COPY_PASS" scp -r -v ./streaming-camera/ $COPY_USER@$URL:/usr/local/streaming-camera/
+sshpass -p "$COPY_PASS" scp -r -v ./streaming-camera/* $COPY_USER@$URL:/usr/local/streaming-camera/
 fi
 
 echo "Done"

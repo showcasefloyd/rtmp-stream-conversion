@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <title>Journalism Camera</title>
+  <title>Journalism Camera | Emerson College</title>
   <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
   <style>
     body {
@@ -21,23 +21,24 @@
 <body>
   <div class="container">
 
-    <h3>Journalism Camera</h3>
     <h4>Emerson College - Boston, MA.</h4>
+    <h3>Weather Camera</h3>
 
     <video
-    id="my-video"
-    class="video-js"
-    controls
-    autoplay="true"
-    muted="true"
-    preload="auto"
-    width="960"
-    height="540"
-    data-setup="{}"
-  >
-      <!-- http://streammachine.emerson.edu:8080/hls/livestream1.m3u -->
-    <source src="http://localhost:8080/hls/livestream1.m3u8" type="application/x-mpegURL" />
-    <source src="http://localhost:8080/dash/livestream1.mpd" type="application/dash+xml" />
+      fluid="true"
+      id="my-video"
+      class="video-js vjs-16-9"
+      controls
+      autoplay="true"
+      muted="true"
+      preload="auto"
+      width="960"
+      height="540"
+      aspectRatio="16:9"
+      data-setup="{}"
+    >
+ 
+    <source src="/hls/livestream1.m3u8" type="application/x-mpegURL" /> 
    
     <p class="vjs-no-js">
       To view this video please enable JavaScript, and consider upgrading to a
