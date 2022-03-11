@@ -37,12 +37,27 @@ Disable to run at bootup
 ## Crontab
 
 Currently the FFMpeg script can sometimes stop working after 48 to 72 hours. No solution has been found to the issue curretly.
-To guard against this I have installed a crontab to restart the docker container for the ffpmeg script every day at 2am as a percaution
+To guard against this I have installed a crontab to restart the docker container for the ffpmeg script every day at 2am and 5pm as a percaution
 
-    * 2 * * * cd /usr/local/streaming-camera && /usr/local/bin/docker-compose restart camera >/dev/null 2>&1
+    * 2,17 * * * cd /usr/local/streaming-camera && /usr/local/bin/docker-compose restart camera >/dev/null 2>&1
 
 ## Red Hat and SELinux
 
 For some reason the systemd service would not work with out a change in the label to the docker-compose script. This oneline fixed the problem
 
 `sudo chcon -Rt container_runtime_exec_t ./docker-compose`
+
+## To build / run the Docker Compose manually
+
+Using the Terminal you must start and stop the application in the folder /usr/local/streaming-camera
+
+cd /usr/local/streaming-camera
+
+START
+sudo docker-compose up -d
+
+STOP
+sudo docker-compose down
+
+TO RESTART
+sudo docker-compose restart
